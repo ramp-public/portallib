@@ -73,7 +73,8 @@ portal.export_peft("rte", "./portal-rte-qwen3-4b")
 ```
 
 The exported directory is an ordinary PEFT adapter and reloads with
-`PeftModel.from_pretrained`.
+`PeftModel.from_pretrained`. [`examples/export_example.py`](examples/export_example.py) pins this
+recipe for `RampPublic/portal-qwen3-4b` and the `rte` task.
 
 ## Published artifacts
 

@@ -245,3 +245,11 @@ def test_cuda_context_initialization_is_guarded_and_device_scoped(monkeypatch) -
     cuda = torch.device("cuda:2")
     runtime._initialize_cuda_context(cuda)
     assert calls == [cuda, "enter", "init", (1, cuda), "exit"]
+
+
+def test_export_example_pins_published_artifact_and_task() -> None:
+    example = load_example("export_example.py")
+
+    assert example.PORTAL_ARTIFACT == "RampPublic/portal-qwen3-4b"
+    assert example.PORTAL_ARTIFACT_REVISION == "v0.2.0"
+    assert example.TASK == "rte"
