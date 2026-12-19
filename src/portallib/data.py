@@ -58,6 +58,8 @@ class ChoiceDataset:
     def rows(self, split: str, task: str, *, limit: int | None = None) -> tuple[ChoiceExample, ...]:
         if split not in ("train", "validation"):
             raise KeyError("split must be 'train' or 'validation'")
+        if limit is not None and limit <= 0:
+            raise ValueError("limit must be positive or None for all rows")
         rows = tuple(row for row in getattr(self, split) if row.task == task)
         if not rows:
             raise KeyError(f"task {task!r} is absent from {split}")

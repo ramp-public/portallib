@@ -1144,6 +1144,12 @@ def test_choice_dataset_preserves_task_order_and_round_trips(tmp_path: Path) -> 
     assert loaded.rows("train", "alpha", limit=2) == dataset.rows("train", "alpha", limit=2)
 
 
+@pytest.mark.parametrize("limit", [0, -1])
+def test_choice_dataset_rows_reject_non_positive_limits(limit: int) -> None:
+    with pytest.raises(ValueError, match="limit must be positive"):
+        make_dataset().rows("train", "alpha", limit=limit)
+
+
 def test_evaluation_results_have_one_canonical_json_representation() -> None:
     task = TaskEvaluation("alpha", 0.75, 0.5, 4)
     result = EvaluationResult("toy/base", {"alpha": task}, 0.75, 0.5)
